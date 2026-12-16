@@ -5,6 +5,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/src/CsvParser.php';
 require_once __DIR__ . '/src/RowValidator.php';
 require_once __DIR__ . '/src/FileValidator.php';
+require_once __DIR__ . '/src/Database.php';
+require_once __DIR__ . '/src/DatabaseChecker.php';
 
 $parser = new CsvParser();
 $row_validator = new RowValidator();
@@ -12,6 +14,7 @@ $file_validator = new FileValidator();
 
 $file_path = __DIR__ . '/enrolments_sample.csv';
 
+// 1. Parse CSV and validate rows.
 $records = [];
 $valid_count = 0;
 $invalid_count = 0;
@@ -45,26 +48,30 @@ foreach ($parser->parse($file_path) as $record) {
     // echo PHP_EOL;
 }
 
+// 2. Validate records against other rows in the CSV.
 $results = $file_validator->validate($records);
-// print_r($results);
 
+// 3. Check eligible records against the db.
+$db = Database::connect();
+$database_checker = new DatabaseChecker($db);
+$results = $database_checker->check($results);
+
+// 4. Display results.
 foreach ($results as $record) {
     echo "Row {$record['row_number']}: ";
 
     if (!$record['valid']) {
         echo "INVALID" . PHP_EOL;
         print_r($record['errors']);
-    } elseif (isset($record['reason'])) {
+    } elseif (!$record['eligible']) {
         echo strtoupper($record['reason']) . PHP_EOL;
+        echo $record['data']['first_name'] . PHP_EOL;
+    } elseif (isset($record['action'])) {
+        echo strtoupper($record['action']) . PHP_EOL;
+        echo "Reason: {$record['reason']}" . PHP_EOL;
     } else {
-        echo "PENDING" . PHP_EOL;
+        echo "FOUND IN DATABASE" . PHP_EOL;
     }
 
     echo PHP_EOL;
 }
-
-// $invalid_rows = implode(', ', $invalid_rows);
-
-// echo "------------------------" . PHP_EOL;
-// echo "Valid rows: {$valid_count}" . PHP_EOL;
-// echo "Invalid rows: {$invalid_count} [$invalid_rows]" . PHP_EOL;

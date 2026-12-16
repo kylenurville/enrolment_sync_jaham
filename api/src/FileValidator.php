@@ -64,7 +64,11 @@ class FileValidator
 
             $first_index = $indexes[0];
 
-            foreach (array_slice($indexes, 1) as $index) {
+            foreach ($indexes as $position => $index) {
+                if ($position === 0) {
+                    continue;
+                }
+                
                 $later_date = $records[$index]['data']['source_updated_at'];
                 $earlier_date = $records[$first_index]['data']['source_updated_at'];
 

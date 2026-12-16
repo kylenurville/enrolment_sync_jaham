@@ -85,7 +85,7 @@ class RowValidator
         // Validate role
         if (isset($row['role']) && !in_array($row['role'], self::ALLOWED_ROLES, true)) {
             $errors[] = [
-                'reason' => 'missing_field',
+                'reason' => 'invalid_role',
                 'field' => 'role',
             ];
         }
@@ -93,7 +93,7 @@ class RowValidator
         // Validate status
         if (isset($row['status']) && !in_array($row['status'], self::ALLOWED_STATUSES, true)) {
             $errors[] = [
-                'reason' => 'missing_field',
+                'reason' => 'invalid_status',
                 'field' => 'status',
             ];
         }

@@ -1,10 +1,10 @@
 email,first_name,last_name,course_code,role,starts_at,ends_at,status,source_updated_at,notes
 user1@example.com,Linh,Nakamura,PHY210,student,2026-03-11T09:00:00,2026-11-11T17:00:00,active,2026-02-11T08:00:00,
 user2@example.com,Omar,Doe,BIO150,assistant,2026-03-27T09:00:00,2026-11-27T17:00:00,active,2026-02-27T08:00:00,
-user3@example.com,Minh,Smith,CS101,teacher,2026-03-17T09:00:00,2026-11-17T17:00:00,suspended,2026-02-17T08:00:00,
-user4@example.com,Minh,Doe,ENG120,teacher,2026-03-03T09:00:00,2026-11-03T17:00:00,active,2026-02-03T08:00:00,
+user1@example.com,Minh,Smith,PHY210,student,2026-03-17T09:00:00,2026-11-17T17:00:00,suspended,2026-02-17T08:00:00,
+user4examplecom,Minh,Doe,ENG120,teacher,2026-03-03T09:00:00,2026-11-03T17:00:00,active,2026-02-03T08:00:00,
 john@example.com@example.com,Mei,Doe,MATH200,assistant,2026-03-27T09:00:00,2026-11-27T17:00:00,active,2026-02-27T08:00:00,
-user6@example.com,Mei,Nakamura,CS101,student,2026-03-19T09:00:00,2026-11-19T17:00:00,active,2026-02-19T08:00:00,
+user4examplecom,Mei,Nakamura,ENG120,student,2026-03-19T09:00:00,2026-11-19T17:00:00,active,2026-02-19T08:00:00,
 user7@example.com,Linh,Kowalski,HIST310,student,2026-03-18T09:00:00,2026-11-18T17:00:00,active,2026-02-18T08:00:00,
 user8@example.com,Aroha,Tran,CS101,assistant,2026-03-19T09:00:00,2026-11-19T17:00:00,active,2026-02-19T08:00:00,
 user9@example.com,Jane,Doe,ENG120,student,2026-03-12T09:00:00,2026-11-12T17:00:00,active,2026-02-12T08:00:00,
